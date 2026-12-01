@@ -70,6 +70,19 @@ test.describe('WCAG 2.2 AA checks', () => {
     await expect(menuButton).toBeFocused();
   });
 
+  test('navigation drawer restores focus with reduced motion', async ({ page }) => {
+    await preparePage(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const menuButton = page.getByRole('button', { name: /open navigation menu/i });
+    await menuButton.press('Enter');
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(menuButton).toBeFocused();
+    await expect(page.locator('[data-nav-drawer]')).toBeHidden();
+  });
+
   test('DNS migration links are keyboard operable', async ({ page }) => {
     await preparePage(page);
     await page.goto('/services/dns');

@@ -654,6 +654,10 @@ html.shutdown-banner-visible .shutdown-banner:not([hidden]) {
 }
 
 /* Drawer */
+.nav-drawer[hidden] {
+  display: none;
+}
+
 .nav-drawer {
   position: fixed;
   top: 0;
