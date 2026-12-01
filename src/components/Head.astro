@@ -61,15 +61,13 @@ const imageAlt = 'hapara.fail wordmark on dark background.';
   <meta property="og:site_name" content="hapara.fail" />
   <meta property="og:image:url" content={ogImageUrl} />
   <meta property="og:image:alt" content={imageAlt} />
-  {
-    articleMeta && (
-      <>
-        <meta property="article:published_time" content={articleMeta.publishedTime} />
-        <meta property="article:modified_time" content={articleMeta.modifiedTime} />
-        <meta property="article:author" content={articleMeta.author} />
-      </>
-    )
-  }
+  {articleMeta && (
+    <>
+      <meta property="article:published_time" content={articleMeta.publishedTime} />
+      <meta property="article:modified_time" content={articleMeta.modifiedTime} />
+      <meta property="article:author" content={articleMeta.author} />
+    </>
+  )}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:image" content={ogImageUrl} />
@@ -88,7 +86,9 @@ const imageAlt = 'hapara.fail wordmark on dark background.';
     href="/rss.xml"
   />
   <link rel="stylesheet" href="/css/universal.css" />
-  {pageStyles.map((href) => <link rel="stylesheet" href={href} />)}
+  {pageStyles.map((href) => (
+    <link rel="stylesheet" href={href} />
+  ))}
   <link rel="stylesheet" href="/css/animations.css" />
   <noscript>
     <style>

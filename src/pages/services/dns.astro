@@ -57,8 +57,8 @@ import X from '@lucide/astro/icons/x';
     <div class="container">
       <div class="callout-warning dns-retirement-notice reveal reveal-up">
         <p>
-          <strong>What is changing:</strong> the hosted resolver addresses are going away. The easiest
-          path is a managed DNS provider; self-hosting remains available for advanced users.
+          <strong>What is changing:</strong> the hosted resolver addresses are going away. The
+          easiest path is a managed DNS provider; self-hosting remains available for advanced users.
         </p>
         <p>
           Need the full context? Read the{' '}
@@ -213,20 +213,19 @@ import X from '@lucide/astro/icons/x';
         <div class="dns-guide-panel">
           <ol class="dns-checklist">
             <li>
-              <strong>Choose a host.</strong>{' '}
-              Use a small VPS, home server, or always-on machine.
+              <strong>Choose a host.</strong> Use a small VPS, home server, or always-on machine.
             </li>
             <li>
-              <strong>Deploy the resolver.</strong>{' '}
-              Follow the docs instead of copying commands from this page.
+              <strong>Deploy the resolver.</strong> Follow the docs instead of copying commands from
+              this page.
             </li>
             <li>
-              <strong>Point clients at it.</strong>{' '}
-              Change device or router DNS settings once your resolver is ready.
+              <strong>Point clients at it.</strong> Change device or router DNS settings once your
+              resolver is ready.
             </li>
             <li>
-              <strong>Keep the list updated.</strong>{' '}
-              Subscribe to the maintained feed so changes flow in over time.
+              <strong>Keep the list updated.</strong> Subscribe to the maintained feed so changes
+              flow in over time.
             </li>
           </ol>
         </div>
@@ -266,9 +265,9 @@ import X from '@lucide/astro/icons/x';
         <article class="source-card reveal reveal-scale">
           <h3>GitHub raw</h3>
           <p>Best for automation that wants the canonical repository source.</p>
-          <code
-            >https://raw.githubusercontent.com/hapara-fail/blocklist/refs/heads/main/blocklist.txt</code
-          >
+          <code>
+            https://raw.githubusercontent.com/hapara-fail/blocklist/refs/heads/main/blocklist.txt
+          </code>
           <a
             href="https://raw.githubusercontent.com/hapara-fail/blocklist/refs/heads/main/blocklist.txt"
             target="_blank"
@@ -308,9 +307,13 @@ import X from '@lucide/astro/icons/x';
         class="dns-modal-close"
         id="close-nextdns-modal"
         aria-label="Cancel NextDNS importer"
-        title="Cancel importer">&times;</button
+        title="Cancel importer"
       >
-      <h2 class="dns-modal-title" id="nextdns-modal-title">NextDNS Importer</h2>
+        &times;
+      </button>
+      <h2 class="dns-modal-title" id="nextdns-modal-title">
+        NextDNS Importer
+      </h2>
 
       <!-- Step 1: API Key -->
       <div class="dns-step" id="nextdns-step-1">
@@ -342,11 +345,11 @@ import X from '@lucide/astro/icons/x';
             </span>
           </div>
           <p class="api-key-help-text">
-            Find it at the bottom of your <a
-              href="https://my.nextdns.io/account"
-              target="_blank"
-              rel="noopener noreferrer">NextDNS account page</a
-            >. You may have to click "Generate API Key" first.
+            Find it at the bottom of your{' '}
+            <a href="https://my.nextdns.io/account" target="_blank" rel="noopener noreferrer">
+              NextDNS account page
+            </a>
+            . You may have to click "Generate API Key" first.
           </p>
         </div>
         <button class="cta-button next-step-btn" id="nextdns-btn-1" disabled>
@@ -375,16 +378,17 @@ import X from '@lucide/astro/icons/x';
             id="nextdns-profiles-error"
             role="alert"
             hidden
-          >
-          </p>
+          ></p>
           <div class="nextdns-profile-error-actions" id="nextdns-profile-error-actions" hidden>
-            <button class="retry-btn" id="nextdns-retry-profiles"> Retry profile lookup </button>
+            <button class="retry-btn" id="nextdns-retry-profiles">
+              Retry profile lookup
+            </button>
           </div>
         </div>
         <div class="modal-actions-row">
-          <button class="cta-button cta-button--secondary back-step-btn" id="nextdns-back-1"
-            >Back</button
-          >
+          <button class="cta-button cta-button--secondary back-step-btn" id="nextdns-back-1">
+            Back
+          </button>
           <button class="cta-button next-step-btn" id="nextdns-btn-2" disabled>
             Start Import
             <ArrowRight size={18} aria-hidden="true" />
@@ -405,12 +409,19 @@ import X from '@lucide/astro/icons/x';
               class="nextdns-importer__progress"
               id="nextdns-import-progress"
               value="0"
-              max="100"></progress>
-            <p class="eta-message" id="nextdns-eta-message">Calculating time remaining...</p>
+              max="100"
+            ></progress>
+            <p class="eta-message" id="nextdns-eta-message">
+              Calculating time remaining...
+            </p>
           </div>
           <div class="nextdns-profile-error-actions" id="nextdns-import-error-actions" hidden>
-            <button class="retry-btn" id="nextdns-retry-import">Retry import</button>
-            <button class="retry-btn" id="nextdns-import-back">Back to profiles</button>
+            <button class="retry-btn" id="nextdns-retry-import">
+              Retry import
+            </button>
+            <button class="retry-btn" id="nextdns-import-back">
+              Back to profiles
+            </button>
           </div>
         </div>
       </div>
@@ -425,7 +436,9 @@ import X from '@lucide/astro/icons/x';
           <p class="dns-modal-text" id="nextdns-success-message">
             Your NextDNS profile is now blocking the bad stuff.
           </p>
-          <button class="cta-button" id="nextdns-btn-close-success"> Close </button>
+          <button class="cta-button" id="nextdns-btn-close-success">
+            Close
+          </button>
         </div>
       </div>
     </div>
@@ -433,10 +446,12 @@ import X from '@lucide/astro/icons/x';
 
   <div class="dns-modal-overlay" id="controld-modal-overlay" hidden>
     <div class="dns-modal" role="dialog" aria-modal="true" aria-labelledby="controld-modal-title">
-      <button class="dns-modal-close" id="close-controld-modal" aria-label="Close modal"
-        >&times;</button
-      >
-      <h2 class="dns-modal-title" id="controld-modal-title">Control D Importer</h2>
+      <button class="dns-modal-close" id="close-controld-modal" aria-label="Close modal">
+        &times;
+      </button>
+      <h2 class="dns-modal-title" id="controld-modal-title">
+        Control D Importer
+      </h2>
       <div class="dns-step">
         <p class="dns-modal-text">
           We're working closely with Control D to provide a native integration. This feature is
