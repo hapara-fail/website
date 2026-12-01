@@ -70,39 +70,34 @@ test.describe('WCAG 2.2 AA checks', () => {
     await expect(menuButton).toBeFocused();
   });
 
-  test('DNS modal exposes agreement and address steps accessibly', async ({ page }) => {
+  test('DNS migration links are keyboard operable', async ({ page }) => {
     await preparePage(page);
     await page.goto('/services/dns');
 
-    const openButton = page.getByRole('button', { name: /view servers/i });
-    await openButton.click();
+    const compare = page.getByRole('link', { name: 'Compare options' });
+    await compare.press('Enter');
+    await expect(page).toHaveURL(/#migration-paths$/);
+    await expect(page.getByRole('heading', { name: 'Pick the right path' })).toBeVisible();
 
-    const dialog = page.getByRole('dialog', { name: /service agreement/i });
-    await expect(dialog).toBeVisible();
-    await expect(page.getByRole('button', { name: /close modal/i })).toBeFocused();
-
-    await page.getByLabel(/i agree to the terms/i).check();
-    await page.getByRole('button', { name: /proceed/i }).click();
-    await expect(page.getByRole('dialog', { name: /dns addresses/i })).toBeVisible();
-
-    await checkA11y(page);
-
-    await page.keyboard.press('Escape');
-    await expect(openButton).toBeFocused();
+    const managed = page.getByRole('link', { name: 'Use managed DNS', exact: true });
+    await managed.press('Enter');
+    await expect(page).toHaveURL(/#managed-providers$/);
+    await expect(page.getByRole('heading', { name: 'Managed DNS importers' })).toBeVisible();
   });
 
-  test('DNS tabs support arrow, Home, and End navigation', async ({ page }) => {
+  test('NextDNS importer opens with the keyboard and focuses its API key field', async ({
+    page,
+  }) => {
     await preparePage(page);
     await page.goto('/services/dns');
 
-    const firstTab = page.getByRole('tab', { name: /chromeos/i });
-    await firstTab.focus();
-    await page.keyboard.press('End');
-    await expect(page.getByRole('tab', { name: /linux/i })).toBeFocused();
-    await page.keyboard.press('Home');
-    await expect(firstTab).toBeFocused();
-    await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('tab', { name: /windows/i })).toBeFocused();
+    const opener = page.getByRole('button', { name: /open nextdns importer/i });
+    await opener.press('Enter');
+    const importer = page.getByRole('dialog', { name: /nextdns importer/i });
+    await expect(importer).toBeVisible();
+    await expect(importer.getByLabel('API Key')).toBeFocused();
+    await expect(importer.getByRole('button', { name: /continue/i })).toBeDisabled();
+    await checkA11y(page);
   });
 
   test('NextDNS importer close button confirms cancellation', async ({ page }) => {

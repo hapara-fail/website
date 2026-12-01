@@ -736,7 +736,9 @@ function initNav() {
                     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 }
                 .main-header.header-hidden {
-                    transform: translateX(-50%) translateY(calc(-100% - 30px));
+                    transform: translateX(-50%) translateY(calc(-100% - 30px - var(--shutdown-banner-height)));
+                    opacity: 0;
+                    pointer-events: none;
                 }
             `;
       document.head.appendChild(style);

@@ -1144,6 +1144,8 @@ html.shutdown-banner-visible .shutdown-banner:not([hidden]) {
 
 .main-header.header-hidden:focus-within {
   transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .nav-drawer :focus-visible,

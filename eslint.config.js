@@ -68,5 +68,12 @@ export default defineConfig(
       '@typescript-eslint/no-explicit-any': 'off',
     },
   },
+  {
+    files: ['src/pages/license.astro', 'src/pages/privacy.astro'],
+    rules: {
+      // These labelled scrollable regions need a keyboard tab stop.
+      'astro/jsx-a11y/no-noninteractive-tabindex': ['error', { roles: ['region'] }],
+    },
+  },
   prettier
 );

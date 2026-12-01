@@ -147,7 +147,7 @@
   {#each filteredPosts as post, i (post.id)}
     <a
       href={`/blog/${post.id}`}
-      class="blog-card fade-in"
+      class="blog-card slide-in"
       data-post-id={post.id}
       style="animation-delay: {i * 30}ms;"
     >
@@ -162,7 +162,7 @@
 </div>
 
 {#if filteredPosts.length === 0}
-  <div id="blog-no-results" class="no-results fade-in" role="status">
+  <div id="blog-no-results" class="no-results slide-in" role="status">
     No posts found. Try a different search term.
   </div>
 {/if}
@@ -251,18 +251,22 @@
     color: #fff;
   }
 
-  .fade-in {
-    animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .slide-in {
+    animation: slide-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  @keyframes fade-in-up {
+  @keyframes slide-in-up {
     from {
-      opacity: 0;
       transform: translateY(10px) scale(0.98);
     }
     to {
-      opacity: 1;
       transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide-in {
+      animation: none;
     }
   }
 
