@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import a9xImg from '../assets/a9x.webp';
-import newarkImg from '../assets/newark.webp';
+import neilImg from '../assets/neil.webp';
+import jagatImg from '../assets/jagat.png';
 import Eye from '@lucide/astro/icons/eye';
 import FileSearch from '@lucide/astro/icons/file-search';
 import Database from '@lucide/astro/icons/database';
@@ -14,6 +15,9 @@ import Sparkles from '@lucide/astro/icons/sparkles';
 import RotateCcwClock from '@lucide/astro/icons/rotate-ccw-clock';
 import Laptop from '@lucide/astro/icons/laptop';
 import MessageSquareQuote from '@lucide/astro/icons/message-square-quote';
+
+const emailIconPath =
+  'M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z';
 ---
 
 <BaseLayout
@@ -112,7 +116,7 @@ import MessageSquareQuote from '@lucide/astro/icons/message-square-quote';
                 started publishing exactly what they could see and do, the power dynamics shifted.
                 Knowledge really is the ultimate countermeasure."
               </blockquote>
-              <cite>&mdash; newark, Co-Founder</cite>
+              <cite>&mdash; Neil Nandwani, Chief Financial Officer</cite>
             </div>
           </div>
         </div>
@@ -133,7 +137,7 @@ import MessageSquareQuote from '@lucide/astro/icons/message-square-quote';
                 tracking script; it was validating to see I wasn't the only one feeling suffocated
                 by this digital panopticon. We were finally organizing."
               </blockquote>
-              <cite>&mdash; Jacket, Community Member</cite>
+              <cite>&mdash; Jagat, Marketing Associate</cite>
             </div>
           </div>
         </div>
@@ -396,13 +400,11 @@ import MessageSquareQuote from '@lucide/astro/icons/message-square-quote';
             leads the technical analysis and tool development.
           </p>
           <div class="team-contact-links">
-            <a href="mailto:a9x@hapara.fail" aria-label="Email a9x"
-              ><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                <path
-                  d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"
-                ></path></svg
-              ></a
-            >
+            <a href="mailto:a9x@hapara.fail" aria-label="Email a9x">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <path d={emailIconPath}></path>
+              </svg>
+            </a>
             <a
               href="https://discord.com/users/693893365380546571"
               target="_blank"
@@ -456,27 +458,47 @@ import MessageSquareQuote from '@lucide/astro/icons/message-square-quote';
 
         <div class="team-member reveal reveal-scale">
           <Image
-            src={newarkImg}
-            alt="Profile picture of newark"
+            src={neilImg}
+            alt="Profile picture of Neil Nandwani"
             class="team-pfp"
             width={160}
             height={160}
           />
-          <h3>newark</h3>
-          <p class="role">Co-Founder</p>
+          <h3>Neil Nandwani</h3>
+          <p class="role">Chief Financial Officer</p>
           <p>
-            newark focuses on community outreach, design, and strategic direction. He believes that
-            technology should serve education, not control it, and works to make hapara.fail's
-            resources accessible and understandable to everyone.
+            Neil oversees budgeting and financial planning for hapara.fail. He helps the team
+            prioritize spending so it can sustain its research, tools, and community work.
           </p>
           <div class="team-contact-links">
-            <a href="mailto:newark@hapara.fail" aria-label="Email newark"
-              ><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-                <path
-                  d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"
-                ></path></svg
-              ></a
-            >
+            <a href="mailto:newark@hapara.fail" aria-label="Email Neil Nandwani">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <path d={emailIconPath}></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="team-member reveal reveal-scale">
+          <Image
+            src={jagatImg}
+            alt="Profile picture of Jagat Chemuturi"
+            class="team-pfp"
+            width={160}
+            height={160}
+          />
+          <h3>Jagat Chemuturi</h3>
+          <p class="role">Marketing Associate</p>
+          <p>
+            Jagat coordinates outreach and day-to-day project work for hapara.fail. He keeps the
+            team on track so research, tools, and community updates reach readers reliably.
+          </p>
+          <div class="team-contact-links">
+            <a href="mailto:jacket@hapara.fail" aria-label="Email Jagat Chemuturi">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <path d={emailIconPath}></path>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
