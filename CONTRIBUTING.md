@@ -30,10 +30,10 @@ We welcome direct code contributions. Whether you are editing frontend HTML/CSS 
 
 ### 1. Project Structure
 
-The project is built on **Cloudflare Workers**.
+Astro builds the site for Cloudflare Workers.
 
-- **`src/site/`**: Contains static assets (HTML, CSS, JS, Images). This is where you edit the frontend.
-- **`src/worker.ts`**: Contains the backend routing and logic (TypeScript). This is where you handle requests/responses.
+- `src/pages/` contains pages and server endpoints.
+- `public/` contains static assets served as-is.
 
 ### 2. How to Contribute
 
@@ -41,10 +41,11 @@ The project is built on **Cloudflare Workers**.
 2.  **Create a Branch** for your specific change (e.g., `fix-dark-mode` or `add-securly-blog-post`).
 3.  **Make your changes.**
     - If modifying the Worker logic, ensure it compiles (`pnpm run build`).
-    - If adding assets, ensure they are placed correctly in `src/site/`.
+    - If adding assets, ensure they are placed in the appropriate source or public directory.
 4.  **Test Locally:**
-    - Run `pnpm run dev` to start the local Wrangler development server.
-    - Verify your changes at `http://127.0.0.1:8787`.
+    - Use the Node.js version from `.node-version` and the pnpm version from `package.json`, then run `pnpm install --frozen-lockfile`.
+    - Run `pnpm run dev` to develop with Astro, or `pnpm run preview` to build and serve the site locally with Wrangler.
+    - Run `pnpm run typecheck`, `pnpm run lint`, `pnpm run format:check`, and `pnpm test` before submitting.
 5.  **Commit** your changes with a clear message:
     - _Good:_ "Fix mobile navigation layout on small screens"
     - _Bad:_ "update css"

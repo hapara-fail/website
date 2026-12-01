@@ -29,3 +29,6 @@ dist/
 .cache/
 worker-configuration.d.ts
 
+# Playwright
+test-results/
+playwright-report/
