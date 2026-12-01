@@ -71,13 +71,19 @@ const canonicalUrl = `https://www.hapara.fail/blog/${post.id}`;
   <section class="article-hero">
     <div class="parallax-bg"></div>
     <div class="container">
-      <div class="article-tag" transition:name={`tag-${post.id}`}>{tag}</div>
-      <h1 class="gradient-text" transition:name={`title-${post.id}`}>{title}</h1>
+      <div class="article-tag" transition:name={`tag-${post.id}`}>
+        {tag}
+      </div>
+      <h1 class="gradient-text" transition:name={`title-${post.id}`}>
+        {title}
+      </h1>
       <div
         class="article-meta"
         style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;"
       >
-        <div>By <span>{author}</span> &bull; Published on {publishedFormatted}</div>
+        <div>
+          By <span>{author}</span> &bull; Published on {publishedFormatted}
+        </div>
         <TextToSpeech client:only="svelte" />
       </div>
     </div>
@@ -86,7 +92,9 @@ const canonicalUrl = `https://www.hapara.fail/blog/${post.id}`;
   <article class="article-body container">
     <Content />
 
-    <a href="/blog" class="back-link">Back to Blog</a>
+    <a href="/blog" class="back-link">
+      Back to Blog
+    </a>
     {credits && <div class="credits">{credits}</div>}
   </article>
 </BaseLayout>

@@ -250,7 +250,9 @@ import ChevronDown from '@lucide/astro/icons/chevron-down';
               Our DNS works on virtually any device that lets you change network settings: ChromeOS
               (including managed Chromebooks via chrome://network), Windows, macOS, iOS, iPadOS,
               Android, and Linux. Visit our
-              <a href="/services/dns" aria-label="Visit our DNS Service page">DNS Service page</a>
+              <a href="/services/dns" aria-label="Visit our DNS Service page">
+                DNS Service page
+              </a>
               for step-by-step instructions tailored to each platform.
             </p>
           </div>
@@ -287,11 +289,19 @@ import ChevronDown from '@lucide/astro/icons/chevron-down';
           <div class="faq-content">
             <p>
               The DNS service is 100% free and open source — you can even
-              <a href="https://docs.hapara.fail/self-hosting/dns" aria-label="self-host it yourself"
-                >self-host it yourself</a
-              >. We are a student-led initiative, not a data broker. We do not serve you ads, track
+              <a
+                href="https://docs.hapara.fail/self-hosting/dns"
+                aria-label="self-host it yourself"
+              >
+                self-host it yourself
+              </a>
+              . We are a student-led initiative, not a data broker. We do not serve you ads, track
               your identity, or sell your data. For full details on how we protect your information,
-              please read our <a href="/privacy" aria-label="Privacy Policy">Privacy Policy</a>.
+              please read our{' '}
+              <a href="/privacy" aria-label="Privacy Policy">
+                Privacy Policy
+              </a>
+              .
             </p>
           </div>
         </div>
@@ -301,13 +311,14 @@ import ChevronDown from '@lucide/astro/icons/chevron-down';
         <div class="faq-content-wrapper">
           <div class="faq-content">
             <p>
-              <strong>Yes, they can.</strong> While a custom DNS bypasses their software blocks, it doesn't
-              make you invisible on the network. If your school monitors traffic, they can see that your
-              device is connecting to our DNS servers instead of theirs. Using encrypted DNS (DoH/DoT/DoQ)
-              hides the <em>content</em> of your queries, so they can't see what websites you're looking
-              up—but they still know you're using our service. Furthermore, a custom DNS is not a VPN.
-              Even with encrypted DNS, network administrators might still figure out which websites you
-              visit by looking at the IP addresses you connect to or by inspecting unencrypted SNI data.
+              <strong>Yes, they can.</strong> While a custom DNS bypasses their software blocks, it
+              doesn't make you invisible on the network. If your school monitors traffic, they can
+              see that your device is connecting to our DNS servers instead of theirs. Using
+              encrypted DNS (DoH/DoT/DoQ) hides the <em>content</em> of your queries, so they can't
+              see what websites you're looking up—but they still know you're using our service.
+              Furthermore, a custom DNS is not a VPN. Even with encrypted DNS, network
+              administrators might still figure out which websites you visit by looking at the IP
+              addresses you connect to or by inspecting unencrypted SNI data.
             </p>
           </div>
         </div>

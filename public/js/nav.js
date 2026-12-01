@@ -383,20 +383,21 @@ function initNav() {
     btn.classList.add('active');
     btn.setAttribute('aria-expanded', 'true');
 
-    // Invalidate any in-flight close() cleanup handlers
-    _closeId++;
+    const openId = ++_closeId;
 
     // Cancel any lingering close animations (this reverts fill:forwards state)
     _itemAnims.forEach((a) => a.cancel());
     _itemAnims = [];
 
     // Reveal elements so they can be painted
+    drawerEl.inert = false;
     drawerEl.hidden = false;
     overlayEl.hidden = false;
 
     // Wait one frame so hidden=false paints, then trigger CSS transitions
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
+        if (_closeId !== openId) return;
         drawerEl.classList.add('is-open');
         overlayEl.classList.add('is-open');
         drawerEl.style.overflow = 'hidden';
@@ -525,31 +526,28 @@ function initNav() {
     document.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('focusin', trapFocus);
 
-    // Clean up after the CSS slide-out transition finishes
-    function onTransitionEnd(e) {
-      if (e.propertyName !== 'transform') return;
-      drawerEl.removeEventListener('transitionend', onTransitionEnd);
-      if (_closeId !== myCloseId) return;
-      drawerEl.hidden = true;
-      overlayEl.hidden = true;
-      drawerEl.style.overflow = '';
-      if (navList) navList.style.overflow = '';
-      document.body.classList.remove('body-lock');
-      _itemAnims.forEach((a) => a.cancel());
-      _itemAnims = [];
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    }
-    drawerEl.addEventListener('transitionend', onTransitionEnd);
+    drawerEl.inert = true;
+    lastFocused?.focus({ preventScroll: true });
 
-    // Safety fallback in case transitionend doesn't fire
-    setTimeout(() => {
+    function finishClose() {
+      drawerEl.removeEventListener('transitionend', onTransitionEnd);
+      clearTimeout(closeTimeout);
       if (_closeId !== myCloseId) return;
       drawerEl.hidden = true;
       overlayEl.hidden = true;
       drawerEl.style.overflow = '';
       if (navList) navList.style.overflow = '';
       document.body.classList.remove('body-lock');
-    }, 620);
+      _itemAnims.forEach((animation) => animation.cancel());
+      _itemAnims = [];
+    }
+
+    function onTransitionEnd(event) {
+      if (event.target === drawerEl && event.propertyName === 'transform') finishClose();
+    }
+
+    const closeTimeout = setTimeout(finishClose, 620);
+    drawerEl.addEventListener('transitionend', onTransitionEnd);
   }
 
   function onKeyDown(e) {
@@ -584,7 +582,7 @@ function initNav() {
   }
 
   btn.addEventListener('click', function () {
-    if (drawerEl.classList.contains('is-open')) close();
+    if (btn.getAttribute('aria-expanded') === 'true') close();
     else open();
   });
   overlayEl.addEventListener('click', close);
@@ -736,7 +734,9 @@ function initNav() {
                     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 }
                 .main-header.header-hidden {
-                    transform: translateX(-50%) translateY(calc(-100% - 30px));
+                    transform: translateX(-50%) translateY(calc(-100% - 30px - var(--shutdown-banner-height)));
+                    opacity: 0;
+                    pointer-events: none;
                 }
             `;
       document.head.appendChild(style);

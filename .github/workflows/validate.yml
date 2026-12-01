@@ -1,0 +1,61 @@
+name: Validate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Node.js 26
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+
+      - name: Install dependencies
+        run: |
+          node --version
+          pnpm --version
+          pnpm install --frozen-lockfile
+
+      - name: Check dependency advisories
+        run: pnpm audit
+
+      - name: Check types, lint, and formatting
+        run: |
+          pnpm run typecheck
+          pnpm run lint
+          pnpm run format:check
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build and run accessibility tests
+        run: pnpm test
+
+      - name: Validate the Worker deployment bundle
+        run: pnpm exec wrangler deploy --dry-run
+
+      - name: Check dependency peers
+        run: pnpm peers check

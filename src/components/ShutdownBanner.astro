@@ -1,5 +1,5 @@
 ---
-import TriangleAlert from '@lucide/astro/icons/triangle-alert';
+import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
 import X from '@lucide/astro/icons/x';
 
 const postHref = '/blog/public-dns-resolver-shutdown-notice';
@@ -22,7 +22,7 @@ const bannerText =
 <aside class="shutdown-banner" data-shutdown-banner aria-label="Service shutdown notice" hidden>
   <a class="shutdown-banner__link" href={postHref}>
     <div class="shutdown-banner__inner">
-      <TriangleAlert class="shutdown-banner__icon" size={22} aria-hidden="true" />
+      <TriangleExclamationPoint class="shutdown-banner__icon" size={22} aria-hidden="true" />
       <span>{bannerText}</span>
     </div>
   </a>

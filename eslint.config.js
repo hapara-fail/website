@@ -3,10 +3,11 @@ import prettier from 'eslint-config-prettier';
 import astro from 'eslint-plugin-astro';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import svelteConfig from './svelte.config.js';
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       '.astro/',
@@ -42,7 +43,7 @@ export default tseslint.config(
       'eslint.config.js',
       'astro.config.mjs',
       'svelte.config.js',
-      'scripts/**/*.{js,mjs,cjs}',
+      'scripts/**/*.{js,mjs,cjs,ts}',
       'tests/**/*.{js,ts}',
     ],
     languageOptions: {
@@ -65,6 +66,13 @@ export default tseslint.config(
     files: ['**/*.d.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
+  {
+    files: ['src/pages/license.astro', 'src/pages/privacy.astro'],
+    rules: {
+      // These labelled scrollable regions need a keyboard tab stop.
+      'astro/jsx-a11y/no-noninteractive-tabindex': ['error', { roles: ['region'] }],
     },
   },
   prettier
