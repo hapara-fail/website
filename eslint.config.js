@@ -3,10 +3,11 @@ import prettier from 'eslint-config-prettier';
 import astro from 'eslint-plugin-astro';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import svelteConfig from './svelte.config.js';
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       '.astro/',
@@ -42,7 +43,7 @@ export default tseslint.config(
       'eslint.config.js',
       'astro.config.mjs',
       'svelte.config.js',
-      'scripts/**/*.{js,mjs,cjs}',
+      'scripts/**/*.{js,mjs,cjs,ts}',
       'tests/**/*.{js,ts}',
     ],
     languageOptions: {
