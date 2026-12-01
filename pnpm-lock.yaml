@@ -243,9 +243,6 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      '@typescript-eslint/parser':
-        specifier: ^8.68.0
-        version: 8.74.0(eslint@10.16.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       eslint:
         specifier: ^10.9.1
         version: 10.16.0(supports-color@10.2.2)
