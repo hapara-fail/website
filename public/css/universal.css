@@ -277,9 +277,13 @@ html.shutdown-banner-visible .shutdown-banner:not([hidden]) {
 }
 
 .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.4em;
   font-size: 0.8rem;
   color: var(--text-secondary);
-  text-align: center;
   opacity: 0.7;
   letter-spacing: 0.02em;
 }
