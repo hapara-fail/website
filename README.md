@@ -40,7 +40,7 @@ This iteration of hapara.fail delivers a fast, modern, and privacy-respecting pl
 - **Content:** [MDX](https://mdxjs.com/) via `@astrojs/mdx` — Blog posts with embedded Astro components.
 - **Deployment:** [Cloudflare Workers](https://workers.cloudflare.com/) via [`@astrojs/cloudflare`](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) adapter.
 - **CLI:** [Wrangler 4](https://developers.cloudflare.com/workers/wrangler/) — Cloudflare's deployment tool.
-- **Package Manager:** [pnpm](https://pnpm.io/) v9+
+- **Package Manager:** [pnpm](https://pnpm.io/) 12
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
 - **Icons:** [Lucide](https://lucide.dev/) via `@lucide/astro` and `@lucide/svelte`.
 - **Fonts:** [Poppins](https://fonts.google.com/specimen/Poppins) and [Fira Code](https://fonts.google.com/specimen/Fira+Code) via `@fontsource` (self-hosted, no external requests).
@@ -54,7 +54,7 @@ This iteration of hapara.fail delivers a fast, modern, and privacy-respecting pl
 ```
 ├── public/                         # Static files copied as-is to dist/
 ├── scripts/
-│   └── generate-version.js         # Build-time script to stamp version info
+│   └── generate-version.ts         # Build-time script to stamp version info
 ├── src/
 │   ├── assets/                     # Images imported and processed by Astro
 │   ├── components/
@@ -156,8 +156,8 @@ Configured in `astro.config.mjs`:
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
-- [pnpm](https://pnpm.io/) v9+
+- Node.js 26 LTS. Use the version in `.node-version`.
+- [pnpm 12](https://pnpm.io/installation). Use the version pinned in `package.json`.
 - A Cloudflare account with Wrangler authenticated (`wrangler login`) — only needed for deployment
 
 ### Local Setup
@@ -172,7 +172,7 @@ Configured in `astro.config.mjs`:
 2. **Install dependencies:**
 
    ```bash
-   pnpm install
+   pnpm install --frozen-lockfile
    ```
 
 3. **Start the local development server:**
@@ -192,13 +192,14 @@ Configured in `astro.config.mjs`:
 | `pnpm run preview`          | Build + run Wrangler dev server against the built `dist/` |
 | `pnpm run deploy`           | Build + deploy to Cloudflare Workers                      |
 | `pnpm run format` / `fmt`   | Format all files with Prettier                            |
+| `pnpm run typecheck`        | Check Astro and TypeScript types                          |
 | `pnpm run generate-version` | Stamp `version-data` only (called automatically by build) |
 
 ---
 
 ## ☁️ Deployment
 
-Ensure you have Wrangler installed and authenticated (`wrangler login`).
+Workers Builds reads the Node.js version from `.node-version` and the pnpm version from `package.json`. To deploy manually, authenticate with `pnpm exec wrangler login`.
 
 ```bash
 pnpm run deploy

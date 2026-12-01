@@ -5,15 +5,16 @@
   "type": "module",
   "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=24.0.0",
+    "node": "^26.14.0",
     "pnpm": "^12.25.1"
   },
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fmt": "pnpm run format",
-    "generate-version": "node scripts/generate-version.js",
+    "generate-version": "node scripts/generate-version.ts",
     "lint": "eslint .",
+    "typecheck": "astro check && tsc --noEmit",
     "lint:fix": "eslint . --fix",
     "build": "pnpm run generate-version && astro build",
     "test": "pnpm run test:a11y",
@@ -23,10 +24,12 @@
     "deploy": "pnpm run build && wrangler deploy"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "^4.13.0",
     "@cloudflare/workers-types": "^5.20260823.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.62.1",
+    "@types/node": "26.6.11",
     "@typescript-eslint/parser": "^8.68.0",
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
