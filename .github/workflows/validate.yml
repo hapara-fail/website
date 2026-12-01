@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Node.js 26
+    name: Build and test Astro Worker
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
