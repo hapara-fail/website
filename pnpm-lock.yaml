@@ -210,11 +210,11 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@lucide/astro':
-        specifier: 1.84.0
-        version: 1.84.0(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))
+        specifier: 1.86.0
+        version: 1.86.0(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))
       '@lucide/svelte':
-        specifier: 1.84.0
-        version: 1.84.0(svelte@5.59.2(@typescript-eslint/types@8.74.0))
+        specifier: 1.86.0
+        version: 1.86.0(svelte@5.59.2(@typescript-eslint/types@8.74.0))
       astro:
         specifier: ^7.2.6
         version: 7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1253,13 +1253,13 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lucide/astro@1.84.0':
-    resolution: {integrity: sha512-AwgNQFbLsOZVS6xwdJvZOqGLR98DpD014i0/3adS4CAQQjjeoTrI6uY7ccP9NSahVkX/+cwxsXeoXCC7O0f5iQ==}
+  '@lucide/astro@1.86.0':
+    resolution: {integrity: sha512-Stxy6pv9RdUfCWOJ7pzFYkyCPqOL17iq+aip6ZltwWNgWv//GyfEsHcISY6EO0Y+28YPJbI14KWzcrLSpB6NAg==}
     peerDependencies:
       astro: ^4 || ^5 || ^6 || ^7
 
-  '@lucide/svelte@1.84.0':
-    resolution: {integrity: sha512-MdC8yG6N0Qc0vYlPa44KnFQ7Uaduy+YVsaNQy31C1gMvXTjyUTGvw/WlGfJLdnC11FM0jN4XSqPiwb1dZj9piw==}
+  '@lucide/svelte@1.86.0':
+    resolution: {integrity: sha512-KZglYEFjY/KAFOSN9V/cGLKKRWCNDFoQIKgxiPUGy0Qw1adu3OG10aj8f2z5b9tQHu/Sx/YtZNOjXLwN63k9xQ==}
     peerDependencies:
       svelte: ^5
 
@@ -4126,11 +4126,11 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lucide/astro@1.84.0(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))':
+  '@lucide/astro@1.86.0(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
 
-  '@lucide/svelte@1.84.0(svelte@5.59.2(@typescript-eslint/types@8.74.0))':
+  '@lucide/svelte@1.86.0(svelte@5.59.2(@typescript-eslint/types@8.74.0))':
     dependencies:
       svelte: 5.59.2(@typescript-eslint/types@8.74.0)
 
