@@ -6,4 +6,4 @@ allowBuilds:
   workerd: true
 overrides:
   # Remove after the plugin accepts a patched minimatch release.
-  'eslint-plugin-jsx-a11y-x@0.2.0>minimatch': '11.0.10'
+  'eslint-plugin-jsx-a11y-x@0.2.0>minimatch': '11.0.11'
