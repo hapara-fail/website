@@ -26,7 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "^4.13.0",
-    "@cloudflare/workers-types": "5.20261208.1",
+    "@cloudflare/workers-types": "5.20261209.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.62.1",
     "@types/node": "26.6.12",
@@ -40,7 +40,7 @@
     "prettier-plugin-astro": "^1.0.0",
     "prettier-plugin-svelte": "^4.1.1",
     "typescript-eslint": "^8.68.0",
-    "wrangler": "4.172.1"
+    "wrangler": "4.173.1"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.2.4",
