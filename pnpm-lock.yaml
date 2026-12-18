@@ -210,11 +210,11 @@ importers:
         specifier: ^5.3.0
         version: 5.3.1
       '@lucide/astro':
-        specifier: 1.93.0
-        version: 1.93.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(yaml@2.9.1))
+        specifier: 1.94.0
+        version: 1.94.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(yaml@2.9.1))
       '@lucide/svelte':
-        specifier: 1.93.0
-        version: 1.93.0(svelte@5.61.1(@typescript-eslint/types@8.75.0))
+        specifier: 1.94.0
+        version: 1.94.0(svelte@5.61.1(@typescript-eslint/types@8.75.0))
       astro:
         specifier: ^7.2.6
         version: 7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1331,13 +1331,13 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lucide/astro@1.93.0':
-    resolution: {integrity: sha512-xx6JThXuBxQGQX+9pMUkY5ZDYTVssKEWjweUL86iHeezgqe0nIyCWE/IQLprHH/+d6MiZ1tUHE8qi4zo4ntcrA==}
+  '@lucide/astro@1.94.0':
+    resolution: {integrity: sha512-IxPpJb8+VLsVE4QSdopw4l7LEI33bswumRWDDArpnrJhfriVt86OsQSSU0Mv5qTBiNOt5rVGNgPHLM0K05PiUw==}
     peerDependencies:
       astro: ^4 || ^5 || ^6 || ^7
 
-  '@lucide/svelte@1.93.0':
-    resolution: {integrity: sha512-d/K7R6//kDaGUKm/SP4rr5tExkt+2NuFGev/wFeCoN77VfHCJIiXPm+IalDZwwG+MwiUHrBdgqsPV1XTgJdz+g==}
+  '@lucide/svelte@1.94.0':
+    resolution: {integrity: sha512-mS8AiC38M0lZ25gve4k4Fyw9K5ATWZlcbTOSRoaXsxqXTcVH0Xkxek7Pdk84Kac3sl7FXQn1wK/ItvCFD4ufyg==}
     peerDependencies:
       svelte: ^5
 
@@ -4351,11 +4351,11 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lucide/astro@1.93.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(yaml@2.9.1))':
+  '@lucide/astro@1.94.0(astro@7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       astro: 7.5.2(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(esbuild@0.28.2)(yaml@2.9.1)
 
-  '@lucide/svelte@1.93.0(svelte@5.61.1(@typescript-eslint/types@8.75.0))':
+  '@lucide/svelte@1.94.0(svelte@5.61.1(@typescript-eslint/types@8.75.0))':
     dependencies:
       svelte: 5.61.1(@typescript-eslint/types@8.75.0)
 
