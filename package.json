@@ -40,7 +40,7 @@
     "prettier-plugin-astro": "^1.0.0",
     "prettier-plugin-svelte": "^4.1.1",
     "typescript-eslint": "^8.68.0",
-    "wrangler": "4.175.0"
+    "wrangler": "4.176.0"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.2.4",
