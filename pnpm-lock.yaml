@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  eslint-plugin-jsx-a11y-x@0.2.0>minimatch: 11.0.27
+  eslint-plugin-jsx-a11y-x@0.2.0>minimatch: 11.0.28
 
 importers:
 
@@ -2491,6 +2491,10 @@ packages:
 
   minimatch@11.0.27:
     resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
+    engines: {node: 20 || >=22}
+
+  minimatch@11.0.28:
+    resolution: {integrity: sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==}
     engines: {node: 20 || >=22}
 
   mri@1.2.0:
@@ -4960,7 +4964,7 @@ snapshots:
       eslint: 10.17.0(supports-color@10.2.2)
       jsx-ast-utils-x: 0.1.0
       language-tags: 1.0.9
-      minimatch: 11.0.27
+      minimatch: 11.0.28
 
   eslint-plugin-svelte@3.24.1(eslint@10.17.0(supports-color@10.2.2))(svelte@5.63.0(@typescript-eslint/types@8.77.0)):
     dependencies:
@@ -5395,6 +5399,11 @@ snapshots:
       - utf-8-validate
 
   minimatch@11.0.27:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.13
+      brace-expansion: 5.1.6
+
+  minimatch@11.0.28:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
